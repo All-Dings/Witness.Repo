@@ -3067,6 +3067,12 @@
 
 ## Work-Item
 
+300101125.md   Establish-Draft-Dings
+300101124.md   Collect-Dings-References-In-Code
+300101123.md   Delete-Committed-Dings
+300101122.md   Model-Endless-Streams-as-Dings-Channels
+300101121.md   Establish-Embedding-Chains-and-Output-Devices
+300101120.md   Implement-Neural-Network-Support
 300101119.md   Implement-Dings-App-Builder
 300101118.md   Version-Geographic-Maps-with-History-Channels
 300101117.md   Implement-ArtCraft-Recorder
@@ -3416,6 +3422,41 @@
 300050003.md   Local-Web-App
 300050002.md   Local-Web-App-Patent
 300050001.md   Zero-Wave-Device-Patent
+300049000.md   Artificial-Neuron-Chain
+
+## Ontology
+
+300047030.md   Dings_Markdown_Format_Section_Example
+300047029.md   Dings_Markdown_Format_Include_Example
+300047028.md   Dings_SM_Program_Minimum_Int_List
+300047027.md   Dings_SM_Code_Less_Than_Expression
+300047026.md   Dings_SM_ISA_Minimal_Bit_Int_Channel_Serialization_Format
+300047025.md   Dings_SM_Code_Channel_Resolve_Expression
+300047024.md   Dings_SM_Code_Equal_Expression
+300047023.md   Dings_SM_Code_Greater_Than_Expression
+300047022.md   Dings_SM_Code_Channel_Read_Expression
+300047021.md   Dings_SM_Code_Reference_Expression
+300047020.md   Dings_SM_Code_Channel_Write_Statement
+300047019.md   Dings_SM_Code_Break_Statement
+300047018.md   Dings_SM_Code_If_Statement
+300047017.md   Dings_SM_Code_Repeat_Statement
+300047016.md   Dings_SM_Code_Assignment_Statement
+300047015.md   Dings_None
+300047014.md   Dings_SM_Code_Constant
+300047013.md   Dings_SM_Code_Variable
+300047012.md   Dings_SM_Code_Expression
+300047011.md   Dings_SM_Code_Statement
+300047010.md   Dings_SM_Code_Program
+300047009.md   Dings_App_SM_Code
+300047008.md   Dings_Fmt_SM_Code
+300047007.md   Provider_Commit
+300047006.md   Authority
+300047005.md   Dings_SM_Code
+300047004.md   Dings_SM_Program_Serve_Channel_Chain_Editor
+300047003.md   Dings_SM_Channel_Chain_Editor_Result
+300047002.md   Dings_SM_Channel_Chain_Editor_Request
+300047001.md   Dings_UI_No_Gesture_Handling
+300047000.md   Dings_UI_Thumb_Nail_Context
 
 ## Docker
 
@@ -3439,6 +3480,39 @@
 
 ## Ontology
 
+300045098.md   Dings_UI_View_Only_Context
+300045097.md   Dings_UI_Status_Line
+300045096.md   Dings_UI_Bottom_Bar
+300045095.md   Dings_UI_View
+300045094.md   Dings_UI_Top_Bar
+300045093.md   Dings_BCT_Reference_Frame
+300045092.md   Dings_Media_Reference_Frame
+300045091.md   Dings_UI_Time_Reference_Frame
+300045090.md   Dings_UI_Setting
+300045089.md   Dings_Fmt_Cpp
+300045088.md   Dings_Fmt_C
+300045087.md   Dings_UI_Cooperative_Gesture_Handling
+300045086.md   Dings_UI_Greedy_Gesture_Handling
+300045085.md   Dings_UI_Gesture_Handling
+300045084.md   Dings_UI_Document_Context
+300045083.md   Dings_UI_Full_Screen_Context
+300045082.md   Dings_UI_Window_Context
+300045081.md   Dings_UI_Context
+300045080.md   Dings_UI
+300045079.md   Dings_SM_Envelope
+300045078.md   Dings_App_Neural_Network
+300045077.md   Dings_SM_Program_Channel_To_Mathematics_Function
+300045076.md   Dings_SM_Program_Table_To_Mathematics_Function
+300045075.md   Dings_App_Function_Solver
+300045074.md   Dings_App_Unit_Converter
+300045073.md   Dings_Unit_Denominator
+300045072.md   Dings_Unit_Numerator
+300045071.md   Dings_Canonical_Unit_Factor
+300045070.md   Dings_Canonical_Unit
+300045069.md   Dings_SM_Program_Measurement_Channel_To_Mathematics_Function
+300045068.md   Dings_SM_Mathematics_Function
+300045067.md   Dings_App_Function_Plot
+300045066.md   Dings_App_Mathematics_Function
 300045065.md   Dings_App_SM_Inspector
 300045064.md   Dings_Race_Track
 300045063.md   Dings_App_Race_Track
@@ -3504,6 +3578,7 @@
 300045003.md   Dings_SM_Channel_Mapping
 300045002.md   Dings_SM_Channel_Chain
 300045001.md   Dings_SM_Channel
+300044263.md   Dings_Draft
 300044262.md   Dings_Fmt_VectorCraft_Project
 300044261.md   Dings_Fmt_FilmCraft_Project
 300044260.md   Dings_Role_Host
@@ -4707,7 +4782,7 @@
 202000010.md   Actor
 202000009.md   Bus-Driver
 202000008.md   Tennis-Trainer
-202000007.md   Infomaticer
+202000007.md   Informaticer
 202000006.md   Program-Writer
 202000005.md   Professor
 202000004.md   Seller
@@ -6520,6 +6595,9 @@
 
 ## Mathematics
 
+13010013.md   Step-Function
+13010012.md   Rectifier-Function
+13010011.md   Value-Table-Function
 13010010.md   Linear-Function
 13010009.md   Constant-Function
 13010008.md   Logarithm
@@ -6690,6 +6768,8 @@
 ## Physics
 
 10010000.md   Experiment
+10000190.md   Unit-Hour
+10000189.md   Unit-Kilometre
 10000188.md   Physical-Altitude
 10000187.md   Unit-Kilometre-Per-Hour
 10000186.md   Unit-Metre-Per-Second
@@ -7201,7 +7281,7 @@
 9000004.md   Path
 9000003.md   Sequence
 9000001.md   Tree-Collection
-9000000.md   Infomatics
+9000000.md   Informatics
 
 ## Typographics
 
