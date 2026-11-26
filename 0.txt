@@ -3068,6 +3068,7 @@
 
 ## Work-Item
 
+300101131.md   Implement-Dings-Manager
 300101125.md   Establish-Draft-Dings
 300101124.md   Collect-Dings-References-In-Code
 300101123.md   Delete-Committed-Dings
@@ -3427,6 +3428,7 @@
 
 ## Ontology
 
+300047046.md   Dings_App_Dings_Manager
 300047045.md   Dings_SM_Program_Transition_Draft_State
 300047044.md   Dings_SM_Draft_Transition_Result
 300047043.md   Dings_SM_Draft_Transition_Request
