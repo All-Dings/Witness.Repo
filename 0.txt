@@ -3427,6 +3427,21 @@
 
 ## Ontology
 
+300047045.md   Dings_SM_Program_Transition_Draft_State
+300047044.md   Dings_SM_Draft_Transition_Result
+300047043.md   Dings_SM_Draft_Transition_Request
+300047042.md   Dings_SM_Program_Save_Dings_File
+300047041.md   Dings_SM_Dings_File_Save_Result
+300047040.md   Dings_SM_Dings_File_Save_Request
+300047039.md   Dings_SM_Program_Create_Draft
+300047038.md   Dings_SM_Draft_Create_Result
+300047037.md   Dings_SM_Draft_Create_Request
+300047036.md   Dings_SM_Program_Read_Drafts
+300047035.md   Dings_SM_Draft_Result
+300047034.md   Dings_SM_Draft_Query
+300047033.md   Dings_SM_Result
+300047032.md   Dings_SM_Request
+300047031.md   Dings_SM_Query
 300047030.md   Dings_Markdown_Format_Section_Example
 300047029.md   Dings_Markdown_Format_Include_Example
 300047028.md   Dings_SM_Program_Minimum_Int_List
@@ -3635,8 +3650,8 @@
 300044210.md   Dings_SM_Program_Query_Dings
 300044209.md   Dings_SM_Program_Embedded_Media_To_Metadata
 300044208.md   Embedded-Media-Time-To-Reported-Capture-Time-Mapping
-300044207.md   Dings_SM_Query_Result
-300044206.md   Dings_SM_Query
+300044207.md   Dings_SM_Claim_Query_Result
+300044206.md   Dings_SM_Claim_Query
 300044205.md   Dings_Predicate_Has
 300044204.md   Dings_Type_World_Address
 300044203.md   World_Commit
