@@ -3428,6 +3428,7 @@
 
 ## Channel-Chains
 
+300049001.md   Dings_Counter_Chain
 300049000.md   Artificial-Neuron-Chain
 
 ## Ontology
