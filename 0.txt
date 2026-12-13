@@ -3433,6 +3433,14 @@
 
 ## Ontology
 
+300047056.md   Dings_UI_Mirror_Self_View
+300047055.md   Dings_SM_Recording_Direction
+300047054.md   Dings_Recording_Page_Sound
+300047053.md   Dings_Recording_Voice
+300047052.md   Dings_Recording_Sound_Source
+300047051.md   Dings_Recording_Camera
+300047050.md   Dings_Recording_Screen
+300047049.md   Dings_Recording_Picture_Source
 300047048.md   Dings_Channel_Chain_Start_Value
 300047047.md   Dings_Channel_Chain_Step_Count
 300047046.md   Dings_App_Dings_Manager
