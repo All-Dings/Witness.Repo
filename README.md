@@ -27,7 +27,7 @@ mal eine schöne [Anekdote (110)](https://youtu.be/jhasuoNy_Pk?t=110s) über sei
 
 Damit es uns nicht eines Tages ähnlich ergeht, verfolgen wir einen
 anderen Ansatz. Wir möchten, dass die *Wert-Schätzung* dort ankommt, wo die
-*Wert-Schöpfung* stattfindet.
+*Wert-Schöpfung* herkommt.
 
 Und wenn All-Dings wirklich so gut wird, wie wir glauben, könnte
 eines Tages jeder auf diese Weise zeigen, was er geschaffen hat.
