@@ -340,26 +340,26 @@ mit `tail -n 2` die letzten beiden Einträge:
 ```sh
 head -n 3 "$HOME/Dings_World_Index.md"
 ```
-```text
-# Dings World Index
-
-Legacy migration reference: W.V.16901. Latest recorded Versions are shown.
-```
+> ```text
+> # Dings World Index
+>
+> Legacy migration reference: W.V.16901. Latest recorded Versions are shown.
+> ```
 
 ```sh
 grep -F ' Show-Mouse' "$HOME/Dings_World_Index.md"
 ```
-```text
-* 577.V.3 Show-Mouse
-```
+> ```text
+> * 577.V.3 Show-Mouse
+> ```
 
 ```sh
 tail -n 2 "$HOME/Dings_World_Index.md"
 ```
-```text
-* 100000000000.V.4 Create-and-Import-new-Dings
-* 100000000001 Integrate-ArtCraft-in-All-Dings
-```
+> ```text
+> * 100000000000.V.4 Create-and-Import-new-Dings
+> * 100000000001 Integrate-ArtCraft-in-All-Dings
+> ```
 
 Jetzt kannst Du `Dings_World_Index.md` in deinem persönlichen Verzeichnis
 mit einem Texteditor öffnen. Die Liste enthält einen Eintrag pro Dings,
