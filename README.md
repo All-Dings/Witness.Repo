@@ -16,7 +16,7 @@ Date:   Sat Mar 25 03:51:04 2023 +0100
     Signed-off-by: Michael Holzheu <michael@holzheu.de>
 ```
 
-Seither ist viel passiert und mittlerweile stecken in All-Dings richtig
+Seither ist viel passiert und mittlerweile stecken in All-Dings jede Menge
 coole Ideen, wofür wir uns natürlich auch ein bisschen Anerkennung wünschen.
 
 Bei Erfindungen denkt man da ja schnell an Patente, aber wer verdient
