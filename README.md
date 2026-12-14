@@ -120,6 +120,13 @@ cd Witness.Repo
 git log -1 --oneline
 ```
 
+Nach den Fortschrittsmeldungen von Git sah die letzte Zeile bei uns so
+aus. Bei dir kann schon ein neuerer Stand auftauchen.
+
+```text
+3024df4 Make it German and more Inviting
+```
+
 Git legt in deinem persönlichen Verzeichnis den Ordner `Witness.Repo` an.
 Der letzte Befehl zeigt dir in einer Zeile die kurze Kennung und die
 Beschreibung des neuesten Stands. So einen Stand nennt Git „Commit“.
@@ -141,10 +148,11 @@ Einträge ab. Der Zusatz `--ff-only` sorgt dafür, dass Git anhält, wenn
 sich deine Kopie und die auf GitHub unabhängig voneinander
 weiterentwickelt haben.
 
-Wenn deine Kopie aktuell und unverändert ist, zeigt dir der letzte
-Befehl nur eine Zeile an.
+Ist deine Kopie bereits aktuell und unverändert, sieht die Ausgabe
+so aus. Die erste Zeile kann bei dir auch auf Deutsch erscheinen.
 
 ```text
+Already up to date.
 ## Master...origin/Master
 ```
 
@@ -158,87 +166,147 @@ vergleichen.
 
 ## Optional – Mit `witness.py` im Index stöbern
 
-Möchtest Du wissen, welche Filme wir schon gemacht haben? Oder prüfen,
-ob deine Kopie des Index in Ordnung ist? Dafür findest Du im Ordner
-`Witness.Repo` das Programm `witness.py`.
+Möchtest Du einmal nachsehen, was im Index steht? Dafür findest Du im
+Ordner `Witness.Repo` das Programm `witness.py`. Es funktioniert offline
+und braucht nur Python ab Version 3.8.
 
-Es funktioniert offline und braucht nur Python ab Version 3.8.
-Unter Ubuntu kannst Du Python bei Bedarf mit `sudo apt install python3`
-installieren. Die eingebaute Hilfe gibt dir einen Überblick.
+Falls Du Python noch nicht installiert hast, kannst Du das unter Ubuntu
+mit diesem Befehl nachholen.
+
+```sh
+sudo apt install python3
+```
+
+Ab hier siehst Du unter jedem Befehlsblock die Ausgabe aus unserer
+Kopie. Kopiere jeweils nur die Befehle ins Terminal. Der Index wächst
+weiter. Bei dir können also schon neue Einträge und Versionen auftauchen.
+
+Mit `head -n 4` siehst Du die ersten vier Zeilen der Hilfe.
+Lass `| head -n 4` weg, wenn Du die ganze Hilfe lesen möchtest.
 
 ```sh
 cd "$HOME/Witness.Repo"
-python3 witness.py --help
+python3 witness.py --help | head -n 4
 ```
 
-### `list` – Wie finde ich einen Film wieder?
+```text
+Usage: witness.py [-h] [-verbose] [--index INDEX] [-private {true,false}]
+                  {list,show,check,markdown} [Selector]
 
-Du suchst einen Film und erinnerst dich nur noch an „Johnnys Runde“?
-Probier es mal mit dieser Suche.
+Read Witness JSONL without an All-Dings Installation.
+```
+
+### `list` – Wer hat die Maus gesehen?
+
+Wir suchen eine Maus mit drei Knöpfen. So eine hast Du vielleicht
+auch auf deinem Schreibtisch. Unsere sieht so aus:
+
+![Show-Mouse – eine blaue Maus mit drei Knöpfen auf dem Bauch](https://raw.githubusercontent.com/All-Dings/0/1c509524e495eb351ac2fb9d40bd94f91e40da02/577.jpg)
+
+Wie findest Du die Maus im Index, wenn Du nur noch weißt, dass
+„Mouse“ im Namen vorkommt?
 
 ```sh
-python3 witness.py list '*Johnnys-Runde*'
+python3 witness.py list '*Mouse*'
 ```
 
-Im Index steht `Johnnys-Runde` mit Bindestrich. Die Sterne lassen vor
-und hinter dem Suchbegriff beliebige Zeichen zu. Lass die Anführungszeichen
-stehen und achte auf die Groß- und Kleinschreibung.
+```text
+Version / Number  Index Name  Private  File     Hashes
+577.V.3           Show-Mouse  false    577.dmd  sha1:1564e26260962cec7480fda09f43c34b4980af3a
+577.V.3           Show-Mouse  false    577.jpg  sha1:e29a12920c9e26a76234d2df3e0a48f14c6ffa5f
+577.V.3           Show-Mouse  false    577.md   sha1:7df4f8f054195fc25eb8f261c48d43b97dbca3a8
+```
+
+Die Sterne lassen vor und hinter `Mouse` beliebige Zeichen zu. Lass die
+Anführungszeichen stehen und achte auf die Groß- und Kleinschreibung.
 Siehst Du nur die Spaltenüberschriften, gab es keinen Treffer.
 
-Du kannst auch nach einem anderen Wort oder nach dem Anfang einer
-Dings-Nummer suchen.
+Unsere Maus heißt `Show-Mouse` und hat die Dings-Nummer `577`. Du kannst
+also nach ihrer Nummer oder ihrem Namen suchen. Mit `grep` lassen wir
+uns jeweils nur die Zeile für `577.jpg` anzeigen.
 
 ```sh
-python3 witness.py list '*Parking*' -verbose
-python3 witness.py list '40000756*'
+python3 witness.py list 577 | grep -F ' 577.jpg '
 ```
 
-Ohne Suchbegriff bekommst Du die ganze Liste. Sie ist ziemlich lang.
+```text
+577.V.3           Show-Mouse  false    577.jpg  sha1:e29a12920c9e26a76234d2df3e0a48f14c6ffa5f
+```
+
+Und jetzt dasselbe mit dem Namen und der Option `-verbose`.
 
 ```sh
-python3 witness.py list
-python3 witness.py list -verbose
+python3 witness.py list 'Show-Mouse' -verbose | grep -F ' 577.jpg '
 ```
 
-Die Tabelle zeigt die reservierten Nummern und, soweit vorhanden, die
-eingetragenen Namen, die jüngsten Versionen, die Dateien und ihre
-Prüfsummen. SHA-1 und SHA-256 sind zwei Verfahren, um Prüfsummen zu
-berechnen. Normalerweise siehst Du nur SHA-1. Mit `-verbose` kommt
-SHA-256 dazu. Bei einer Suche steht `-verbose` hinter dem Suchmuster.
+```text
+577.V.3           Show-Mouse  false    577.jpg  sha1:e29a12920c9e26a76234d2df3e0a48f14c6ffa5f, sha256:447323c1e049a5e4ac55e5011dfb554df39de32386ee02dad1f359cb12c237ab
+```
+
+Siehst Du den Unterschied? Hinter `sha1:` steht in beiden Zeilen
+dieselbe Prüfsumme. Mit `-verbose` kommt eine zweite hinter `sha256:`
+dazu. SHA-1 und SHA-256 sind zwei Verfahren, um Prüfsummen zu berechnen.
+
+Ohne Suchbegriff bekommst Du mit `python3 witness.py list` oder
+`python3 witness.py list -verbose` die ganze Liste. Sie enthält alle
+reservierten Nummern und, soweit vorhanden, die Namen, die jüngsten
+Versionen, die Dateien und ihre Prüfsummen.
 
 Mit `-private false` wählst Du die als öffentlich gekennzeichneten
 Einträge aus, mit `-private true` die als privat gekennzeichneten.
 Dafür gelten die Veröffentlichungsregeln in deiner Kopie.
 
-### `show` – Was hat sich von einer Version zur nächsten geändert?
+### `show` – Hat sich die Maus verändert?
 
-Bei der Suche nach „Johnnys Runde“ findest Du unter anderem
-`Johnnys-Runde-LWD-Movie-Cut-V0.mp4`. Dieses Dings hat die Nummer
-`400007566`. Die Nummer bleibt gleich, auch wenn eine neue Version
-hinzukommt.
+Die Dings-Nummer `577` bleibt gleich, auch wenn eine neue Version
+hinzukommt. Mit der Nummer allein bekommst Du die jüngste Version in
+deiner Kopie.
 
 ```sh
-python3 witness.py show 400007566
-python3 witness.py show 400007566.V.2
-python3 witness.py show 400007566.V.3
+python3 witness.py show 577
 ```
 
-Mit der Nummer allein bekommst Du die jüngste Version in deiner Kopie.
-Mit `.V.2` und `.V.3` wählst Du gezielt zwei Versionen zum Vergleich aus.
-Das `V0` im Namen des Films gehört übrigens zum Titel.
+```text
+Version / Number  Index Name  Private  File     Hashes
+577.V.3           Show-Mouse  false    577.dmd  sha1:1564e26260962cec7480fda09f43c34b4980af3a, sha256:094821c28e0263479f11e44f7a57213a5da05c96efa8c4d73c022d2e5c9f4aab
+577.V.3           Show-Mouse  false    577.jpg  sha1:e29a12920c9e26a76234d2df3e0a48f14c6ffa5f, sha256:447323c1e049a5e4ac55e5011dfb554df39de32386ee02dad1f359cb12c237ab
+577.V.3           Show-Mouse  false    577.md   sha1:7df4f8f054195fc25eb8f261c48d43b97dbca3a8, sha256:712de04e75dc493707522603877e960a6ad602b5d0f4b275dc75e500f1ab180f
+```
 
-Schau dir die Spalte `File` an. Bei Version 2 siehst Du die beiden
-Begleitdokumente `400007566.dmd` und `400007566.md`. Bei Version 3 kommt
-der Film `400007566.mp4` hinzu.
+Mit `.V.0` und `.V.1` kannst Du die ersten beiden Versionen vergleichen.
 
-Und was ist mit den beiden Begleitdokumenten? Vergleiche für jede Datei
-die Prüfsummen in der Spalte `Hashes`. Sie sind in beiden Versionen
-gleich geblieben. Die Reihenfolge der Zeilen hat sich aber geändert.
+```sh
+python3 witness.py show 577.V.0
+python3 witness.py show 577.V.1
+```
+
+```text
+Version / Number  Index Name  Private  File     Hashes
+577.V.0           Show-Mouse  false    577.jpg  sha1:e29a12920c9e26a76234d2df3e0a48f14c6ffa5f, sha256:447323c1e049a5e4ac55e5011dfb554df39de32386ee02dad1f359cb12c237ab
+577.V.0           Show-Mouse  false    577.md   sha1:73f65ccb87f38d2f7f384cf0f11eca8f0428554d, sha256:80b4229a4510d4eff3fe56590606d504ebfa5609d41fe0e7c1a10fba4419032e
+Version / Number  Index Name  Private  File     Hashes
+577.V.1           Show-Mouse  false    577.dmd  sha1:1564e26260962cec7480fda09f43c34b4980af3a, sha256:094821c28e0263479f11e44f7a57213a5da05c96efa8c4d73c022d2e5c9f4aab
+577.V.1           Show-Mouse  false    577.jpg  sha1:e29a12920c9e26a76234d2df3e0a48f14c6ffa5f, sha256:447323c1e049a5e4ac55e5011dfb554df39de32386ee02dad1f359cb12c237ab
+577.V.1           Show-Mouse  false    577.md   sha1:528ec27221ea497a3bec7a03a3518b524031a911, sha256:8189986e00c9f2ade971c0057aefccdb96c3405d357b2347695db7f5b29f1772
+```
+
+Schau dir die Spalte `File` an. In Version 0 findest Du `577.jpg` und
+`577.md`. In Version 1 kommt `577.dmd` hinzu.
+
+Vergleiche jetzt in der Spalte `Hashes` die Prüfsummen von `577.md`.
+Die Beschreibung hat sich geändert. Bei `577.jpg` sind die Prüfsummen
+gleich geblieben. In beiden Versionen steht dort derselbe Verweis auf
+das Bild. Das Original holen wir gleich aus einem älteren Git-Stand.
 
 ### `check` – Ist meine Kopie des Index in Ordnung?
 
 ```sh
 python3 witness.py check
+```
+
+```text
+Valid format and linked history: 7329 reservations; Migration_Candidate
+This checks recorded structure and history hashes, not original file bytes or allocation readiness.
 ```
 
 Beginnt die Ausgabe mit `Valid format and linked history`, war die
@@ -247,8 +315,7 @@ im Index gespeicherten Status. Du brauchst deswegen nichts zu tun.
 
 `check` prüft den Aufbau des Index und die Prüfsummen der Dateien, in
 denen frühere Einträge festgehalten sind. Das geht auch ohne All-Dings.
-Wie Du ein Dokument oder einen Film selbst prüfst, zeigen wir dir
-weiter unten.
+Wie Du das Bild der Maus selbst prüfst, zeigen wir dir weiter unten.
 
 Wenn Du eine andere Kopie prüfen möchtest, gib vor `check` die Option
 `--index` und den Pfad zur Datei `World-Index.jsonl` dieser Kopie an.
@@ -256,15 +323,31 @@ Das geht bei allen vier Befehlen.
 
 ### `markdown` – Kann ich die Liste in Ruhe durchlesen?
 
+Mit `>` schreibst Du die Liste in eine Datei. Wenn Du den Befehl
+wiederholst, überschreibst Du diese Datei. Die nächsten drei Befehle
+zeigen dir den Anfang der Liste, unsere Maus und mit `tail -n 2` die
+letzten beiden Einträge.
+
 ```sh
 python3 witness.py markdown > "$HOME/Dings_World_Index.md"
+head -n 3 "$HOME/Dings_World_Index.md"
+grep -F ' Show-Mouse' "$HOME/Dings_World_Index.md"
+tail -n 2 "$HOME/Dings_World_Index.md"
+```
+
+```text
+# Dings World Index
+
+Legacy migration reference: W.V.16901. Latest recorded Versions are shown.
+* 577.V.3 Show-Mouse
+* 100000000000.V.4 Create-and-Import-new-Dings
+* 100000000001 Integrate-ArtCraft-in-All-Dings
 ```
 
 Jetzt kannst Du `Dings_World_Index.md` in deinem persönlichen Verzeichnis
 mit einem Texteditor öffnen. Die Liste enthält einen Eintrag pro Dings,
 sortiert nach Nummern. Du kannst die Auswahl mit denselben Suchmustern
-einschränken wie bei `list`. Das Zeichen `>` leitet die Ausgabe in eine
-Datei um. Wenn Du den Befehl wiederholst, überschreibst Du diese Datei.
+einschränken wie bei `list`.
 
 ## Die Fingerabdrücke selbst vergleichen
 
@@ -278,89 +361,144 @@ printf '%s' 'Wir können Videos aufnehmen.' | sha256sum
 printf '%s' 'Wir können Videos mit Ton aufnehmen.' | sha256sum
 ```
 
-Die erste Prüfsumme beginnt mit `819470c3`, die zweite mit `de8671ef`.
-Ändere einmal ein einziges Wort und schau, was passiert.
-
-### Und jetzt „Johnnys Runde“
-
-Ruf im Ordner `Witness.Repo` noch einmal die Prüfsummen von Version 3
-auf. Du brauchst sie gleich für beide Vergleiche.
-
-```sh
-python3 witness.py show 400007566.V.3
+```text
+819470c3f981346d9b3cf703b5a9c666d706b1a9f957547a91eff00d019792aa  -
+de8671efa25250cd559f097b7c1b1bb63915b87da55242c8e92e5f7ffd42b840  -
 ```
 
-Für die folgenden Beispiele nehmen wir an, dass die Dateien in deinem
-Ordner `Downloads` liegen. Falls Du sie woanders gespeichert hast, passe
-die Pfade entsprechend an. Auch ohne die Dateien kannst Du den letzten
-Schritt ausprobieren.
+Erkennst Du die beiden Fingerabdrücke aus der Tabelle wieder? Der Strich
+am Zeilenende bedeutet, dass `sha256sum` den Text direkt vom vorherigen
+Befehl bekommen hat. Ändere einmal ein einziges Wort und schau, was passiert.
 
-**Das Begleitdokument kannst Du direkt prüfen.**
+### 1. Das öffentliche Repository `0` herunterladen
+
+Jetzt kannst Du selbst prüfen, ob die Maus hier in der Anleitung zu
+dem Eintrag in deiner Kopie von `Witness.Repo` passt.
+
+Das Bild oben kommt direkt aus dem [Repository 0](https://github.com/All-Dings/0).
+Dort findest Du auch die früheren Fassungen der Dateien. Hol dir das
+Repository einmalig in den Ordner `All-Dings-0` neben `Witness.Repo`.
+Nach dem Download zeigt dir `git ls-files` die Dateien der Maus.
 
 ```sh
-sha256sum "$HOME/Downloads/400007566.dmd"
+git clone https://github.com/All-Dings/0.git "$HOME/All-Dings-0"
+cd "$HOME/All-Dings-0"
+git ls-files '577.*'
 ```
-
-Suche in der Ausgabe von `witness.py` die Zeile für `400007566.dmd`.
-Hinter `sha256:` steht die Prüfsumme, die mit `5280db0b` beginnt.
-Stimmt sie Zeichen für Zeichen mit der Ausgabe von `sha256sum` überein?
-
-Auf diese Weise kannst Du auch einige ältere Bilder und Docker-Images
-prüfen.
-
-### Den Film prüfen
-
-Bei „Johnnys Runde“ kommt ein Schritt dazu. All-Dings bewahrt den Film
-getrennt im Bereich „Big-Data“ auf. Im ursprünglichen All-Dings-Repository
-liegt an seiner Stelle ein Verweis auf die Filmdatei, ein sogenannter
-symbolischer Link.
-
-**Im Verweis steckt die Prüfsumme des Films. Im Witness-Index steht
-die Prüfsumme des Verweises.**
-
-So sieht der Verweis für „Johnnys Runde“ in Version 3 aus.
 
 ```text
-.Big-Data/400007566-0-efcb7a5531aa81d93c2d957a549ad00f1e92c2ff.mp4
+577.dmd
+577.jpg
+577.md
 ```
 
-**1. Passt der Film zum Verweis?**
+Ab jetzt kannst Du wieder offline weiterarbeiten. Kopiere die folgenden
+Befehle der Reihe nach ins Terminal.
+
+### 2. Die Beschreibung der Maus prüfen
+
+Hol dir noch einmal die Kopfzeile und die beiden Zeilen für `577.dmd`
+und `577.jpg` aus dem Index. Lass sie zum Vergleichen im Terminal stehen.
 
 ```sh
-sha1sum "$HOME/Downloads/400007566.mp4"
+cd "$HOME/Witness.Repo"
+python3 witness.py show 577.V.1 | head -n 3
+```
+
+```text
+Version / Number  Index Name  Private  File     Hashes
+577.V.1           Show-Mouse  false    577.dmd  sha1:1564e26260962cec7480fda09f43c34b4980af3a, sha256:094821c28e0263479f11e44f7a57213a5da05c96efa8c4d73c022d2e5c9f4aab
+577.V.1           Show-Mouse  false    577.jpg  sha1:e29a12920c9e26a76234d2df3e0a48f14c6ffa5f, sha256:447323c1e049a5e4ac55e5011dfb554df39de32386ee02dad1f359cb12c237ab
+```
+
+Zur Version `577.V.1` gehört im Repository `0` der Git-Commit
+`39c0d2fc`. Mit `git show` kannst Du die Beschreibung `577.dmd` so
+lesen, wie sie damals aussah.
+
+```sh
+cd "$HOME/All-Dings-0"
+git --no-pager show 39c0d2fc:577.dmd
+git show 39c0d2fc:577.dmd | sha256sum
+```
+
+```text
+▪ Show-Mouse
+
+❗❲My Mouse❳❪577.jpg❫
+094821c28e0263479f11e44f7a57213a5da05c96efa8c4d73c022d2e5c9f4aab  -
+```
+
+Der letzte Befehl gibt den Inhalt der Datei direkt an `sha256sum`
+weiter. Vergleiche die Prüfsumme in der letzten Zeile mit dem Wert
+hinter `sha256:` in der Zeile für `577.dmd`. Beide beginnen mit
+`094821c2`. Stimmen auch alle weiteren Zeichen überein?
+
+### 3. Wo steckt die Maus?
+
+Versuchst Du jetzt, `577.jpg` im Ordner `All-Dings-0` zu öffnen, findet
+dein Rechner die Maus womöglich nicht. Dabei steht sie doch im Index!
+
+All-Dings bewahrt das Bild inzwischen getrennt im Bereich „Big-Data“
+auf. Im Repository `0` steht an seiner Stelle ein Verweis, ein sogenannter
+symbolischer Link. Mit diesen Befehlen siehst Du den Verweis aus
+Version 1 und fügst für die Anzeige einen Zeilenumbruch an.
+
+```sh
+git --no-pager show 39c0d2fc:577.jpg
+printf '\n'
+```
+
+```text
+.Big-Data/577-0-bfeb2601a44a2655c24816972be19435b5da6106.jpg
+```
+
+**Im Verweis steckt die Prüfsumme des Bildes. Im Witness-Index steht
+die Prüfsumme des Verweises.**
+
+Prüfe zuerst den Verweis. Diesmal geben wir seinen Text ohne den
+zusätzlichen Zeilenumbruch an `sha256sum` weiter.
+
+```sh
+git show 39c0d2fc:577.jpg | sha256sum
+```
+
+```text
+447323c1e049a5e4ac55e5011dfb554df39de32386ee02dad1f359cb12c237ab  -
+```
+
+Vergleiche das Ergebnis mit dem Wert hinter `sha256:` in der Zeile
+für `577.jpg` aus `577.V.1`. Die Prüfsumme beginnt mit `447323c1`.
+
+### 4. Und das Bild selbst?
+
+Zum Glück war die Maus schon vor dem Umzug nach „Big-Data“ da.
+Im Git-Commit `1c509524` vom 29. März 2023 steckt noch das Originalbild.
+Genau diese Fassung ist oben in der Anleitung zu sehen.
+
+```sh
+git --no-pager log -1 --oneline 1c509524
+git show 1c509524:577.jpg | sha1sum
+```
+
+```text
+1c509524 Add Show Mouse
+bfeb2601a44a2655c24816972be19435b5da6106  -
 ```
 
 Vergleiche die SHA-1-Prüfsumme mit der langen Zeichenfolge zwischen
-`-0-` und `.mp4` im Verweis. Sie beginnt mit `efcb7a55` und endet mit
-`1e92c2ff`.
+`-0-` und `.jpg` im Verweis. Sie beginnt mit `bfeb2601` und endet mit
+`b5da6106`.
 
-**2. Passt der Verweis zum Index?**
+Stimmen beide Prüfsummen jeweils vollständig überein, passt das Bild
+zum Verweis und der Verweis zum Eintrag in deiner Kopie des Index.
 
-Diesen Schritt kannst Du auch ohne den Film ausprobieren. Der Befehl
-`printf` gibt den Verweis ohne zusätzlichen Zeilenumbruch aus.
-So berechnet `sha256sum` die Prüfsumme für genau den Text, den All-Dings
-gespeichert hat.
+Bei anderen Big-Data-Dateien liegt das Original oft nur beim Absender.
+Dann kannst Du ihn um die Datei und den ursprünglichen Verweis bitten
+und beide genauso prüfen.
 
-```sh
-printf '%s' '.Big-Data/400007566-0-efcb7a5531aa81d93c2d957a549ad00f1e92c2ff.mp4' | sha256sum
-```
-
-Vergleiche das Ergebnis mit dem Wert hinter `sha256:` in der Zeile für
-`400007566.mp4`. Er beginnt mit `e636ea49`.
-
-Stimmen alle Zeichen überein, passt der Verweis zum Eintrag im Index.
-Wenn auch die Prüfsumme aus Schritt 1 vollständig übereinstimmt, weißt
-Du, dass der Film zu diesem Eintrag gehört.
-
-Wenn Du eine andere Big-Data-Datei prüfen möchtest, bitte den Absender
-um den ursprünglichen Verweis. Er hat die Form
-`.Big-Data/NUMMER-GENERATION-SHA1.FORMAT`. Die Nummer kann zu einem
-anderen Dings gehören, das dieselbe Datei verwendet.
-
-Vielleicht hast Du vor Jahren nur den Index aufgehoben und siehst den
-Film heute zum ersten Mal. Gerade dann ist deine Kopie für uns wertvoll.
-Du kannst selbst nachprüfen, ob dieser Film zu dem Eintrag passt, den Du
-damals schon hattest. Danke dafür!
+Falls dich also in ein paar Jahren jemand fragt, ob unsere Maus damals
+schon drei Knöpfe am Bauch hatte, kannst Du es nachprüfen. Danke, dass
+Du für uns Zeuge bist! ;-)
 
 ## Links
 
