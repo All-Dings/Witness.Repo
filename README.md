@@ -330,15 +330,15 @@ Das geht bei allen vier Befehlen.
 Mit `>` schreibst Du die Liste in eine Datei. Wenn Du den Befehl
 wiederholst, überschreibst Du diese Datei:
 
-```sh
-python3 witness.py markdown > "$HOME/Dings_World_Index.md"
+```console
+$ python3 witness.py markdown > "$HOME/Dings_World_Index.md"
 ```
 
 Die nächsten drei Befehle zeigen dir den Anfang der Liste, unsere Maus und
 mit `tail -n 2` die letzten beiden Einträge:
 
-```sh
-head -n 3 "$HOME/Dings_World_Index.md"
+```console
+$ head -n 3 "$HOME/Dings_World_Index.md"
 ```
 ```text
 # Dings World Index
@@ -346,15 +346,15 @@ head -n 3 "$HOME/Dings_World_Index.md"
 Legacy migration reference: W.V.16901. Latest recorded Versions are shown.
 ```
 
-```sh
-grep -F ' Show-Mouse' "$HOME/Dings_World_Index.md"
+```console
+$ grep -F ' Show-Mouse' "$HOME/Dings_World_Index.md"
 ```
 ```text
 * 577.V.3 Show-Mouse
 ```
 
-```sh
-tail -n 2 "$HOME/Dings_World_Index.md"
+```console
+$ tail -n 2 "$HOME/Dings_World_Index.md"
 ```
 ```text
 * 100000000000.V.4 Create-and-Import-new-Dings
