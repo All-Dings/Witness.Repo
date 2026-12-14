@@ -158,9 +158,11 @@ Already up to date.
 
 Meldet Git eine erzwungene Aktualisierung (`forced update`), abweichende
 Versionsverläufe oder unerwartet `ahead`? **Hebe die Meldung und den
-ganzen Ordner auf**, einschließlich des versteckten Verzeichnisses `.git`.
-Gerade dann lohnt es sich, deine Kopie mit der eines anderen Zeugen zu
+ganzen Ordner auf**, einschließlich des versteckten Verzeichnisses `.git`,
+dann solltest du als guter Zeuge deine Kopie mit der eines anderen Kollegen
 vergleichen.
+
+Die öffentliche Geschichte darf in All-Dings nicht verändert werden.
 
 **Mehr brauchst Du als Zeuge nicht zu tun.**
 
