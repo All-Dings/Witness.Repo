@@ -498,7 +498,7 @@ und beide genauso prüfen.
 
 Falls dich also in ein paar Jahren jemand fragt, ob unsere Maus damals
 schon drei Knöpfe am Bauch hatte, kannst Du es nachprüfen. Danke, dass
-Du für uns Zeuge bist! ;-)
+Du für uns Zeuge bist!
 
 ## Links
 
