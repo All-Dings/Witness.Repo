@@ -135,11 +135,13 @@ Beschreibung des neuesten Stands. So einen Stand nennt Git „Commit“.
 
 ### 3. Ab und zu die neuesten Einträge abholen
 
-Öffne dazu regelmäßig ein Terminal, zum Beispiel einmal pro Woche.
+Öffne regelmäßig, zum Beispiel einmal pro Woche, das Terminal und aktualisiere deine Kopie:
 
 ```sh
 cd "$HOME/Witness.Repo"
+ALT=$(git rev-parse HEAD)
 git pull --ff-only
+git merge-base --is-ancestor "$ALT" HEAD || echo "WARNUNG: Historie wurde umgeschrieben!"
 git status --short --branch
 ```
 
@@ -149,7 +151,7 @@ sich deine Kopie und die auf GitHub unabhängig voneinander
 weiterentwickelt haben.
 
 Ist deine Kopie bereits aktuell und unverändert, sieht die Ausgabe
-so aus. Die erste Zeile kann bei dir auch auf Deutsch erscheinen.
+auf Englisch so aus:
 
 ```text
 Already up to date.
