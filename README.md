@@ -17,7 +17,7 @@ Date:   Sat Mar 25 03:51:04 2023 +0100
 ```
 
 Seither ist viel passiert und mittlerweile stecken in All-Dings richtig
-viele coole Ideen, wofür wir uns natürlich auch ein bisschen Anerkennung wünschen.
+coole Ideen, wofür wir uns natürlich auch ein bisschen Anerkennung wünschen.
 
 Bei Erfindungen denkt man da ja schnell an Patente, aber wer verdient
 eigentlich daran? Dazu hat der frühe deutsche Informatiker und Patent-Anwalt
