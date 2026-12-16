@@ -3612,6 +3612,8 @@
 300045003.md   Dings_SM_Channel_Mapping
 300045002.md   Dings_SM_Channel_Chain
 300045001.md   Dings_SM_Channel
+300044267.md   Samsung-Camera-Recording-Time-Profile
+300044266.md   Recording-Time-Profile
 300044265.md   Dings_Number_Block
 300044264.md   Dings_Channel_Member
 300044263.md   Dings_Draft
