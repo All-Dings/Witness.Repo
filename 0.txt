@@ -3092,6 +3092,7 @@
 
 ## Work-Item
 
+300101133.md   Model-Creative-Compositions-in-SM
 300101132.md   Import-and-process-Bulk-Data
 300101131.md   Implement-Dings-Manager
 300101125.md   Establish-Draft-Dings
@@ -3457,6 +3458,13 @@
 
 ## Ontology
 
+300047064.md   Dings_SM_Vector_Drawing
+300047063.md   Dings_SM_Vector_Layer
+300047062.md   Dings_SM_Vector_Object
+300047061.md   Dings_SM_Vector_Text_Run
+300047060.md   Dings_SM_Vector_Paint
+300047059.md   Dings_SM_Affine_Mapping_2D
+300047058.md   Dings_App_Vector
 300047057.md   Dings_SM_Direction
 300047056.md   Dings_UI_Mirror_Self_View
 300047055.md   Dings_SM_Recording_Direction
@@ -3519,6 +3527,8 @@
 ## Docker
 
 300046000.md   Docker_OCI_Image_Dings_System
+300045127.md   Dings_App_VectorCraft
+300045126.md   Dings_SM_Vector_Project
 300045125.md   Docker_Projection_State_Stopped
 300045124.md   Docker_Projection_State_Serving
 300045123.md   Docker_Projection_State_Activated
