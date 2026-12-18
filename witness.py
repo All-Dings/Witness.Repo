@@ -4,24 +4,24 @@
 Exported as witness.py into Witness.Repo by dings-gpt index migrate.
 """
 
-import argparse
-import fnmatch
-import hashlib
-import json
-import os
+import argparse as Arg_Parse
+import fnmatch as Fnmatch
+import hashlib as Hashlib
+import json as Json
+import os as Os
 from pathlib import Path
-import re
-import sys
-import threading
+import re as Re
+import sys as Sys
+import threading as Threading
 
 
 def _Object(Pairs):
-	Result = {}
+	Result_Dict = {}
 	for Key, Value in Pairs:
-		if Key in Result:
+		if Key in Result_Dict:
 			raise ValueError('Duplicate JSON key: ' + Key)
-		Result[Key] = Value
-	return Result
+		Result_Dict[Key] = Value
+	return Result_Dict
 
 
 def _Invalid_Constant(Value):
@@ -32,7 +32,7 @@ def _Read_Line(Line, Number):
 	if not Line.endswith(b'\n'):
 		raise ValueError('Incomplete JSONL line ' + str(Number))
 	try:
-		Row = json.loads(Line.decode('utf-8'), object_pairs_hook=_Object,
+		Row = Json.loads(Line.decode('utf-8'), object_pairs_hook=_Object,
 			parse_constant=_Invalid_Constant)
 	except (ValueError, UnicodeError) as Error:
 		raise ValueError('JSONL line ' + str(Number) + ': ' + str(Error)) from Error
@@ -48,7 +48,7 @@ def Read_Lines(Path_Value):
 
 
 def _Match(Value, Pattern, Label):
-	if not isinstance(Value, str) or not re.fullmatch(Pattern, Value):
+	if not isinstance(Value, str) or not Re.fullmatch(Pattern, Value):
 		raise ValueError('Invalid ' + Label)
 
 
@@ -63,7 +63,7 @@ def _Fingerprint(Value):
 
 def _Validate_Version(Row, Format=2):
 	if 'Version' in Row:
-		_Match(Row['Version'], re.escape(Row['Number']) + r'\.V\.(0|[1-9][0-9]*)', 'Version')
+		_Match(Row['Version'], Re.escape(Row['Number']) + r'\.V\.(0|[1-9][0-9]*)', 'Version')
 		if 'Version_Fingerprint' in Row:
 			_Fingerprint(Row['Version_Fingerprint'])
 	Files = Row.get('Files', [])
@@ -82,31 +82,31 @@ def _Validate_Version(Row, Format=2):
 		if not isinstance(Hashes, list) or not Hashes:
 			raise ValueError('File requires hashes')
 		for Hash in Hashes:
-			Pattern = {'SHA-1': r'sha1:[0-9a-f]{40}', 'SHA-256': r'sha256:[0-9a-f]{64}'}
-			if not isinstance(Hash, dict) or Hash.get('Algorithm') not in Pattern:
+			Pattern_Dict = {'SHA-1': r'sha1:[0-9a-f]{40}', 'SHA-256': r'sha256:[0-9a-f]{64}'}
+			if not isinstance(Hash, dict) or Hash.get('Algorithm') not in Pattern_Dict:
 				raise ValueError('Unsupported Hash Algorithm')
-			_Match(Hash.get('Digest'), Pattern[Hash['Algorithm']], 'Digest')
+			_Match(Hash.get('Digest'), Pattern_Dict[Hash['Algorithm']], 'Digest')
 
 
 def Merge_Version(Previous, Added):
-	"""Extend file evidence without changing any existing file assertion."""
+	"""Extend File Evidence without changing any existing File assertion."""
 	if Previous.get('Version') != Added.get('Version') or Previous.get('Number') != Added.get('Number'):
 		raise ValueError('Different Version identities')
-	Files = {F['Selector']: F for F in Previous.get('Files', [])}
+	Files_Dict = {F['Selector']: F for F in Previous.get('Files', [])}
 	for File in Added.get('Files', []):
-		Old = Files.get(File['Selector'])
+		Old = Files_Dict.get(File['Selector'])
 		if Old is not None:
 			def Hashes(Item):
 				return sorted((H['Algorithm'], H['Digest']) for H in Item['Hash_List'])
 			if Old['Byte_Size'] != File['Byte_Size'] or Hashes(Old) != Hashes(File):
 				raise ValueError('File evidence conflict: ' + Added['Version'] + '.' + File['Selector'])
 		else:
-			Files[File['Selector']] = File
-	Result = {K: V for K, V in Previous.items() if K in ['Number', 'Version', 'Files', 'Creation_BCT', 'Witness_BCT']}
-	Result.update(Type='Dings_Version', Files=sorted(Files.values(), key=lambda F: F['Selector']))
-	if len(Files) > len(Previous.get('Files', [])):
-		Result['Witness_BCT'] = None
-	return Result
+			Files_Dict[File['Selector']] = File
+	Result_Dict = {K: V for K, V in Previous.items() if K in ['Number', 'Version', 'Files', 'Creation_BCT', 'Witness_BCT']}
+	Result_Dict.update(Type='Dings_Version', Files=sorted(Files_Dict.values(), key=lambda F: F['Selector']))
+	if len(Files_Dict) > len(Previous.get('Files', [])):
+		Result_Dict['Witness_BCT'] = None
+	return Result_Dict
 
 
 def _Validate_Metadata(Metadata):
@@ -151,10 +151,10 @@ def _Validate_Reservation(Row, Format=2):
 	_Validate_Version(Row, Format)
 	if 'Legacy_Hash_Assertion' in Row:
 		Hash = Row['Legacy_Hash_Assertion']
-		Pattern = {'SHA-1': r'[0-9a-f]{40}', 'SHA-256': r'[0-9a-f]{64}'}
-		if not isinstance(Hash, dict) or Hash.get('Algorithm') not in Pattern:
+		Pattern_Dict = {'SHA-1': r'[0-9a-f]{40}', 'SHA-256': r'[0-9a-f]{64}'}
+		if not isinstance(Hash, dict) or Hash.get('Algorithm') not in Pattern_Dict:
 			raise ValueError('Invalid Legacy_Hash_Assertion')
-		_Match(Hash.get('Digest'), Pattern[Hash['Algorithm']], 'Legacy Digest')
+		_Match(Hash.get('Digest'), Pattern_Dict[Hash['Algorithm']], 'Legacy Digest')
 
 
 def _Validate_Version_Record(Row, Format=2):
@@ -162,7 +162,7 @@ def _Validate_Version_Record(Row, Format=2):
 		raise ValueError('Expected Dings_Version with exact Version Address')
 	_Validate_Number(Row.get('Number'))
 	_Validate_Version(Row, Format)
-	# Version events never replace reservation Names or allocation metadata.
+	# Version Events never replace Reservation Names or allocation Metadata.
 	if set(Row) - {'Type', 'Number', 'Version', 'Version_Fingerprint', 'Files',
 		'World', 'World_Fingerprint', 'World_BCT', 'Witness_BCT', 'Creation_BCT'}:
 		raise ValueError('Unsupported Dings_Version field')
@@ -198,7 +198,7 @@ def _Validate_World_Record(Row):
 
 
 class Journal_View:
-	"""Replay immutable seed records and appended records into an in-memory view."""
+	"""Replay immutable Seed records and appended records into an in-memory view."""
 	def __init__(Self, Metadata, Keep_Files=True):
 		_Validate_Metadata(Metadata)
 		Self.Metadata = dict(Metadata)
@@ -267,8 +267,8 @@ class Journal_View:
 		if 'Version' not in Current or int(Row['Version'].split('.V.')[1]) >= int(Current['Version'].split('.V.')[1]):
 			if Current.get('Version') == Row['Version']:
 				Row = Merge_Version(Current, Row)
-			Base = {K: V for K, V in Current.items() if K not in ['Version', 'Version_Fingerprint', 'Files', 'World', 'World_Fingerprint', 'World_BCT', 'Witness_BCT', 'Creation_BCT']}
-			Self.By_Number[Row['Number']] = Self._Stored(dict(Base, **{K: V for K, V in Row.items() if K not in ['Type', 'Number']}))
+			Base_Dict = {K: V for K, V in Current.items() if K not in ['Version', 'Version_Fingerprint', 'Files', 'World', 'World_Fingerprint', 'World_BCT', 'Witness_BCT', 'Creation_BCT']}
+			Self.By_Number[Row['Number']] = Self._Stored(dict(Base_Dict, **{K: V for K, V in Row.items() if K not in ['Type', 'Number']}))
 
 	def Complete(Self):
 		if len(Self.Seed_Rows) != Self.Metadata['Initial_Reservation_Count']:
@@ -280,13 +280,13 @@ class Journal_View:
 
 
 class Journal_Index:
-	"""Read JSONL directly; reuse an immutable memory view while the File is unchanged."""
+	"""Read JSONL directly. Reuse an immutable View in Memory, while the File is unchanged."""
 	def __init__(Self, Path_Value, Keep_Files=True):
 		Self.Path = Path(Path_Value)
 		Self.Keep_Files = Keep_Files
 		Self.View = None
 		Self.Signature = None
-		Self.Lock = threading.RLock()
+		Self.Lock = Threading.RLock()
 
 	def _Signature(Self):
 		Stat = Self.Path.stat()
@@ -321,7 +321,7 @@ def Read_Publication_Policy(Path_Value):
 	if Policy_Path.is_symlink():
 		raise ValueError('Publication Policy must be a regular File')
 	try:
-		Policy = json.loads(Policy_Path.read_text(encoding='utf-8'))
+		Policy = Json.loads(Policy_Path.read_text(encoding='utf-8'))
 	except FileNotFoundError:
 		return None
 	if (not isinstance(Policy, dict) or set(Policy) != {'Type', 'Format_Version', 'Private_Number_List', 'Public_Number_List'}
@@ -367,18 +367,18 @@ def _Versions(Index):
 	Metadata = View.Metadata
 	if 'Versions_SHA256' in Metadata:
 		Path_Value = Index.Path.parent / 'Dings-Versions.jsonl'
-		Versions = list(Read_Lines(Path_Value))
-		Validate_Versions(Metadata, View.Seed_Rows, Versions, Path_Value.read_bytes())
+		Version_List = list(Read_Lines(Path_Value))
+		Validate_Versions(Metadata, View.Seed_Rows, Version_List, Path_Value.read_bytes())
 	else:
-		Versions = []
+		Version_List = []
 		if any('Version' in Row for Row in View.Seed_Rows):
 			raise ValueError('This Witness Index has no historical Versions export')
-	By_Address = {V['Version']: V for V in Versions}
+	By_Address_Dict = {V['Version']: V for V in Version_List}
 	for Address, Version in View.Appended_Versions.items():
-		if Address in By_Address:
-			Version = Merge_Version(By_Address[Address], Version)
-		By_Address[Address] = Version
-	return sorted(By_Address.values(), key=lambda V: (int(V['Number']), int(V['Version'].split('.V.')[1])))
+		if Address in By_Address_Dict:
+			Version = Merge_Version(By_Address_Dict[Address], Version)
+		By_Address_Dict[Address] = Version
+	return sorted(By_Address_Dict.values(), key=lambda V: (int(V['Number']), int(V['Version'].split('.V.')[1])))
 
 
 def Read_Versions(Path_Value, Metadata, Rows):
@@ -388,14 +388,14 @@ def Read_Versions(Path_Value, Metadata, Rows):
 def Validate_Versions(Metadata, Rows, Versions, Payload):
 	_Match(Metadata.get('Versions_SHA256'), r'[0-9a-f]{64}', 'Versions_SHA256')
 	_Integer(Metadata.get('Version_Count'), 'Version_Count')
-	if hashlib.sha256(Payload).hexdigest() != Metadata['Versions_SHA256']:
+	if Hashlib.sha256(Payload).hexdigest() != Metadata['Versions_SHA256']:
 		raise ValueError('Dings-Versions.jsonl SHA256 differs')
 	if len(Versions) != Metadata['Version_Count']:
 		raise ValueError('Version_Count differs')
-	Reservations = {Row['Number']: Row for Row in Rows}
+	Reservations_Dict = {Row['Number']: Row for Row in Rows}
 	By_Address, Previous = {}, (-1, -1)
 	for Version in Versions:
-		if Version.get('Type') != 'Dings_Version' or Version.get('Number') not in Reservations:
+		if Version.get('Type') != 'Dings_Version' or Version.get('Number') not in Reservations_Dict:
 			raise ValueError('Version requires a reserved Number')
 		if 'Version' not in Version:
 			raise ValueError('Missing exact Version Address')
@@ -414,7 +414,7 @@ def Validate_Versions(Metadata, Rows, Versions, Payload):
 
 
 def Validate_History(Metadata, Rows, Proofs, Payload):
-	if hashlib.sha256(Payload).hexdigest() != Metadata['History_SHA256']:
+	if Hashlib.sha256(Payload).hexdigest() != Metadata['History_SHA256']:
 		raise ValueError('Index-History.jsonl SHA256 differs')
 	Commits = set()
 	for Proof in Proofs:
@@ -440,13 +440,13 @@ def Validate_History(Metadata, Rows, Proofs, Payload):
 		raise ValueError('Reservation refers to missing historical evidence')
 
 
-class Help_Formatter(argparse.RawDescriptionHelpFormatter):
-	def _format_usage(self, usage, actions, groups, prefix):
+class Help_Formatter(Arg_Parse.RawDescriptionHelpFormatter):
+	def _format_usage(Self, usage, actions, groups, prefix):
 		return super()._format_usage(usage, actions, groups, prefix or 'Usage: ')
 
 
 def Main(Arguments=None):
-	Parser = argparse.ArgumentParser(add_help=False, formatter_class=Help_Formatter,
+	Parser = Arg_Parse.ArgumentParser(add_help=False, formatter_class=Help_Formatter,
 		description='''Read Witness JSONL without an All-Dings Installation.
 
 Sub-Commands:
@@ -491,21 +491,21 @@ the Reader does not recompute them from original Files.''')
 			print('This checks recorded structure and history hashes, not original file bytes or allocation readiness.')
 			return 0
 		if Options.command == 'show':
-			Address = re.fullmatch(r'(0|[1-9][0-9]*)\.V\.(0|[1-9][0-9]*)', Options.selector)
+			Address = Re.fullmatch(r'(0|[1-9][0-9]*)\.V\.(0|[1-9][0-9]*)', Options.selector)
 			Number = Address.group(1) if Address else Options.selector
-			Selected = [Row for Row in Rows if Row['Number'] == Number]
-			if not Selected:
+			Selected_List = [Row for Row in Rows if Row['Number'] == Number]
+			if len(Selected_List) == 0:
 				raise ValueError('Number is not reserved: ' + Number)
-			if Address and Selected[0].get('Version') != Options.selector:
+			if Address and Selected_List[0].get('Version') != Options.selector:
 				Versions = Read_Versions(Options.index, Metadata, Rows)
 				Version = next((V for V in Versions if V['Version'] == Options.selector), None)
 				if Version is None:
 					raise ValueError('Version is not recorded in this Witness Index: ' + Options.selector)
-				Selected = [dict(Selected[0], **{K: Version[K] for K in ['Version', 'Files', 'Creation_BCT', 'Witness_BCT'] if K in Version})]
-			Rows = Selected
+				Selected_List = [dict(Selected_List[0], **{K: Version[K] for K in ['Version', 'Files', 'Creation_BCT', 'Witness_BCT'] if K in Version})]
+			Rows = Selected_List
 		else:
-			Rows = [Row for Row in Rows if fnmatch.fnmatchcase(Row['Number'], Options.selector)
-				or fnmatch.fnmatchcase(Row.get('Name', ''), Options.selector)]
+			Rows = [Row for Row in Rows if Fnmatch.fnmatchcase(Row['Number'], Options.selector)
+				or Fnmatch.fnmatchcase(Row.get('Name', ''), Options.selector)]
 		Policy = Read_Publication_Policy(Options.index)
 		Private = set(Policy['Private_Number_List']) if Policy is not None else None
 		if Options.private is not None:
@@ -519,7 +519,7 @@ the Reader does not recompute them from original Files.''')
 			for Row in sorted(Rows, key=lambda R: int(R['Number'])):
 				print('* ' + Row.get('Version', Row['Number']) + ' ' + Row.get('Name', '(unnamed)'))
 			return 0
-		Table = [('Version / Number', 'Index Name', 'Private', 'File', 'Hashes')]
+		Table_List = [('Version / Number', 'Index Name', 'Private', 'File', 'Hashes')]
 		All_Hashes = Options.command != 'list' or Options.verbose
 		for Row in Rows:
 			Files = Row.get('Files') or [None]
@@ -531,26 +531,26 @@ the Reader does not recompute them from original Files.''')
 					if All_Hashes or Assertion['Algorithm'] == 'SHA-1':
 						Hashes = 'Unverified legacy assertion: ' + Assertion['Digest']
 				Name = Row['Number'] + '.' + File['Selector'] if File else '-'
-				Table.append((Row.get('Version', Row['Number']), Row.get('Name', '-'),
+				Table_List.append((Row.get('Version', Row['Number']), Row.get('Name', '-'),
 					str(Row['Number'] in Private).lower() if Private is not None else 'Unknown', Name, Hashes))
-		Widths = [max(len(Row[Index]) for Row in Table) for Index in range(len(Table[0]) - 1)]
-		for Row in Table:
-			print('  '.join(Value.ljust(Width) for Value, Width in zip(Row, Widths)) + '  ' + Row[-1])
+		Widths_List = [max(len(Row[Index]) for Row in Table_List) for Index in range(len(Table_List[0]) - 1)]
+		for Row in Table_List:
+			print('  '.join(Value.ljust(Width) for Value, Width in zip(Row, Widths_List)) + '  ' + Row[-1])
 		return 0
 	except BrokenPipeError:
 		raise
 	except (OSError, ValueError, TypeError, KeyError) as Error:
-		print('Witness Error: ' + str(Error), file=sys.stderr)
+		print('Witness Error: ' + str(Error), file=Sys.stderr)
 		return 1
 
 
 if __name__ == '__main__':
 	try:
 		Exit_Status = Main()
-		sys.stdout.flush()
+		Sys.stdout.flush()
 	except BrokenPipeError:
-		# A consumer such as head has finished. Prevent another failure at shutdown.
-		with open(os.devnull, 'w') as Sink:
-			os.dup2(Sink.fileno(), sys.stdout.fileno())
+		# A Consumer such as head has finished. Prevent another Failure at shutdown.
+		with open(Os.devnull, 'w') as Sink:
+			Os.dup2(Sink.fileno(), Sys.stdout.fileno())
 		Exit_Status = 0
-	sys.exit(Exit_Status)
+	Sys.exit(Exit_Status)
